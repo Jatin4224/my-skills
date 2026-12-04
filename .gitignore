@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# full-size reel masters (re-encoded copies live in public/reels)
+.reel-originals/
