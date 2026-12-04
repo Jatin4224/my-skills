@@ -22,7 +22,7 @@ export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, 
     const v = box.current?.querySelector("video");
     if (!v) return;
     // A 404 can fire "error" before hydration attaches onError.
-    if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+    if (v.error) {
       setMissing(true);
       return;
     }
