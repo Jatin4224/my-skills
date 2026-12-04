@@ -117,7 +117,7 @@ export default function Page() {
                   <div className="bezel screen" key={id}>
                     <span className="print">Reel {pad(i)}</span>
                     <span className="print r">● Loop</span>
-                    <Reel skill={s} artKey={`h${i}`} />
+                    <Reel skill={s} artKey={`h${i}`} src={`/reels/hero/${s.id}.mp4`} />
                   </div>
                 );
               })}
@@ -145,7 +145,7 @@ export default function Page() {
             </div>
             <SkillGroups />
             <p className="footnote">
-              Cards show a style preview until each sample reel is added. Reels play muted; open one to turn the sound on.
+              Reels play muted. Open one to turn the sound on.
             </p>
           </section>
 

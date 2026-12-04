@@ -11,9 +11,11 @@ type ReelProps = {
   labelled?: boolean;
   videoRef?: Ref<HTMLVideoElement>;
   onLive?: () => void;
+  /** Override the clip. The hero uses short silent loops so first paint stays cheap. */
+  src?: string;
 };
 
-export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, videoRef, onLive }: ReelProps) {
+export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, videoRef, onLive, src }: ReelProps) {
   const box = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -57,7 +59,7 @@ export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, 
   return (
     <div className="reel" ref={box} data-live={live ? "" : undefined}>
       <span dangerouslySetInnerHTML={{ __html: art(skill, artKey) }} />
-      <div className="cap">{skill.cap}</div>
+      <div className="cap" lang={skill.capLang}>{skill.cap}</div>
       <span className="badge">Style preview</span>
       {!missing && (
         <video
@@ -66,7 +68,8 @@ export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, 
           loop
           playsInline
           preload="none"
-          src={`/reels/${skill.id}.mp4`}
+          src={src ?? `/reels/${skill.id}.mp4`}
+          lang={skill.lang}
           aria-hidden={labelled ? undefined : true}
           aria-label={labelled ? `${skill.name} sample reel` : undefined}
           controls={labelled && live}

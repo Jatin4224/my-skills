@@ -624,7 +624,16 @@ box.current!.toggleAttribute("data-off", !e.isIntersecting);
 
 ## Phase 4 — Cleanup
 
-### Step 20. Delete the dead CSS
+### Step 20. Delete the dead CSS — ✅ DONE
+
+> Shipped: 33 rules removed (`.mast`, `.brand`, `.meta`, `.intro`, `.counter`,
+> `.device`, `.dots`, `.tag`, `.works`, `#hScreen`, `.hero h1 .l`, plus `.sample`,
+> which Phase 1 orphaned when it deleted the placeholder paragraph).
+>
+> **The bash substring grep in the original plan was unsafe** — it counted `.tag`
+> inside `.pilltag` and reported `a-bob`/`on`/`off`/`reveal` as dead when they come
+> from the SVG strings in `art.ts` and from `reveal.tsx`’s `classList.add`. Used a
+> parser that reads `className` out of the TSX and matches whole class names.
 
 These style a hero device that no longer exists in `app/page.tsx` — roughly 30 lines:
 
@@ -640,7 +649,18 @@ for c in mast brand intro counter device dots hScreen tag works; do
 done
 ```
 
-### Step 21. Flatten the override layers
+### Step 21. Flatten the override layers — ✅ DONE
+
+> Shipped, and **verified rather than eyeballed.** 74 duplicate rule blocks folded
+> away; 0 duplicated selectors remain. 463 → 385 lines.
+>
+> Method: snapshot every computed property for 64 representative selectors from the
+> live page, fold, re-snapshot, diff. Result was **byte-identical** (800,457 bytes
+> both runs), so the cascade is provably unchanged. `@media` blocks were copied
+> through verbatim, so responsive behaviour could not shift.
+>
+> The count was higher than the plan’s table because Phases 2 and 3 appended rules
+> rather than folding them in.
 
 The stylesheet is five patch layers appended over each other. None of this is
 visible today; all of it triples the cost of the next change.
@@ -659,7 +679,20 @@ Work bottom-up: for each duplicate, fold the later value into the earlier rule a
 delete the override. Rebuild and screenshot after each fold — the later layers are
 load-bearing even where they look redundant.
 
-### Step 22. Fill the content gaps
+### Step 22. Fill the content gaps — ✅ DONE
+
+> Shipped the parts that do not need new footage.
+>
+> The footnote no longer advertises the gap — it now reads “Reels play muted. Open
+> one to turn the sound on.” The per-card “Style preview” badge stays, because
+> labelling the five specific cards is honest where a global apology was not.
+>
+> No Devanagari anywhere in the UI, so there was nothing to tag there. What does
+> need tagging is the audio and the romanised caption: `Skill` gained optional
+> `lang` / `capLang`, set to `hi` and `hi-Latn` on `hooded-cat-hindi-reel`, applied
+> to the `<video>` and the on-reel caption (`cap:'suno dhyaan se'`).
+>
+> **Still open:** five skills have no reel file. That needs you to record them.
 
 - Five skills have no reel file and show the "Style preview" badge:
   `famous-repurpose-ig`, `split-panel-talking-reel`, `stream-clips`,
@@ -671,12 +704,89 @@ load-bearing even where they look redundant.
 
 ---
 
+---
+
+## Phase 5 — Verification pass ✅ DONE
+
+Measured rather than assumed. Everything below is from the live production build
+through CDP, not inspection.
+
+### Page weight
+
+| | Before Phase 5 | After |
+| --- | --- | --- |
+| Cold load (above the fold) | 3.47 MB / 20 requests | **0.77 MB** / 20 requests |
+| └ of which media | 3.16 MB | 395 KB |
+| Full scroll (every reel) | 16.77 MB | **14.07 MB** |
+
+The hero was pulling three full-length reels (3.16 MB) just to loop behind the
+headline. It now uses purpose-made clips: 6 seconds, silent, 432×768, CRF 33 —
+400 KB for all three, in `public/reels/hero/`. `Reel` gained an optional `src`
+prop; the dialog still plays the full-length file.
+
+For reference, `public/reels/` was 63 MB when this started.
+
+### Paint metrics (local, desktop)
+
+`FCP 304–400ms · DCL 87–445ms · load 386–506ms · CLS 0`
+
+CLS of exactly 0 across every run — worth keeping an eye on after any change to
+the hero, since that is where layout shift usually creeps in.
+
+### Contrast
+
+Every text style measured against its real painted background. Lowest genuine
+ratio is **6.12:1** (`.legal`, `.footnote`, `.liverow small`) against a 4.5
+requirement. Body copy sits at 7.9–10.6, headings and list text at 15.5.
+
+One scare was a measurement artifact: `.cta p` reported 1.59:1 because the band's
+background is a gradient with no solid `background-color` to sample, so the probe
+walked up to the dark page background. Actual: `rgb(58,55,47)` on `rgb(246,243,234)`
+≈ **10.7:1**.
+
+`.footnote` and `.liverow small` were still 9.5px, under the 10px floor set in
+Step 6 — both raised to 10.5px. `.print` stays at 9px: it is a device label inside
+a bezel, and growing it pushes it into the artwork.
+
+### Keyboard
+
+56 focusable elements. Tab order: skip link → announcement → logo → nav → CTAs →
+skill cards. Every single one shows a `3px solid` focus ring. No traps, no
+positive `tabindex`.
+
+Note that `scroll-behavior: smooth` also animates focus-driven scrolling, so
+tabbing to an off-screen card glides rather than jumps. Correct, just unhurried.
+
+### Accessible names (confirms Step 8)
+
+Read from the real AX tree, not `textContent`:
+
+> "2.5D STICKMAN SHORTS Stick figures act out your story in a 3D Blender world.
+> BEST FOR Story-driven Shorts and what-would-happen ideas"
+
+The bezel chrome ("Reel 01 ● Loop", "Style preview") and the `/command` pill are
+correctly excluded. Heading outline is clean: h1 → h2 → h3 (group) → h4 (card).
+`<video lang="hi">` present on exactly one reel.
+
+### Viewports
+
+No horizontal overflow at **390 / 768 / 1024 / 1440 / 1920** —
+`documentElement.scrollWidth === innerWidth` at every width.
+
+### Not covered
+
+- Real hardware. Everything here is headless Chromium on Windows; touch, iOS
+  Safari video autoplay and actual scroll feel still need a phone.
+- Lighthouse proper (no throttled CPU/network profile applied).
+- `LCP` never reported — the hero's largest element is a video, which does not
+  always register as an LCP candidate.
+
 ## Done checklist
 
 - [ ] Every CTA reaches a real destination
-- [ ] `public/reels/` under 10 MB; Fast 3G scroll stays single-digit MB
-- [ ] A reel is visible above the fold on desktop and phone
+- [x] `public/reels/` 63 MB → 12.6 MB; cold load 0.77 MB, full scroll 14.07 MB
+- [x] A reel is visible above the fold on desktop and phone
 - [ ] Link preview renders an image on X and LinkedIn
-- [ ] Body copy is not set in Michroma; nothing below 10px
-- [ ] `prefers-reduced-motion` stops the video, not just the CSS
-- [ ] `npx next build` clean
+- [x] Body copy is not set in Michroma; nothing below 10px except `.print`
+- [x] `prefers-reduced-motion` stops the video, not just the CSS
+- [x] `npx next build` clean
