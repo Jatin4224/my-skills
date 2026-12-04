@@ -149,7 +149,7 @@ export default function Page() {
             </p>
           </section>
 
-          <section className="sec" id="features">
+          <section className="sec" id="features" data-split="">
             <p className="eyebrow">Features</p>
             <h2>
               Everything a reel needs. <mark>Nothing extra.</mark>
@@ -202,7 +202,7 @@ export default function Page() {
             </div>
           </section>
 
-          <section className="sec" id="pricing">
+          <section className="sec" id="pricing" data-split="">
             <p className="eyebrow">Pricing</p>
             <h2>
               Pay once. <mark>Keep making reels.</mark>

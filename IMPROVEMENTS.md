@@ -216,7 +216,14 @@ scrolling at both.
 
 ## Phase 2 — High value
 
-### Step 5. Add Open Graph metadata
+### Step 5. Add Open Graph metadata — ✅ DONE
+
+> Shipped: full `openGraph` + `twitter` blocks in `app/layout.tsx`, and
+> `public/og.png` (1200×630, 272 KB) generated from real frames of the stickman,
+> hooded-cat and faceless-shorts reels on the page’s own near-black ground.
+>
+> **`SITE_URL` is still `https://REPLACE-ME.com`.** Until you set it, `og:image`
+> resolves to `https://replace-me.com/og.png` and no platform can fetch it.
 
 Every share of this link currently renders as a grey box. `app/layout.tsx:12` has
 only `title` and `description`.
@@ -246,7 +253,18 @@ three reel stills. A frame grab from Step 3's poster pass is enough source mater
 
 ---
 
-### Step 6. Stop setting body copy in Michroma
+### Step 6. Stop setting body copy in Michroma — ✅ DONE
+
+> Shipped: Inter added as `--font-text`; `body` now `13.5px/1.75 var(--font-text)`.
+> An explicit opt-in list keeps Michroma on the display layer — headlines, nav,
+> eyebrows, chrome labels, LCD readouts, card and feature headings.
+>
+> Text sizes were nudged up afterwards (lead 15px, hero sub up to 16.5px, feature
+> and step copy 13px, FAQ answers 13.5px). Inter sets smaller than Michroma at the
+> same px, so a straight swap would have *shrunk* the body copy.
+>
+> `.legal` 9px → 10px, `.reel .badge` 8px → 9px. `.print` left at 9px: it is
+> absolutely positioned inside the bezels and grows into the artwork.
 
 Michroma is a display face. The headlines in it are the best thing on the page —
 keep every one. But paragraphs, card descriptions and FAQ answers are set at
@@ -278,7 +296,16 @@ single biggest readability cost on the site.
 
 ---
 
-### Step 7. Break the section rhythm
+### Step 7. Break the section rhythm — ✅ DONE
+
+> You picked alternate left-aligned. Shipped: `data-split` on the Features and
+> Pricing sections; a 3-row grid puts the eyebrow and heading left, the lead
+> bottom-aligned beside it, and the content full width underneath. `mark` goes back
+> to `inline` in those two, so the headings break on their own width. Collapses to
+> left-aligned single column below 900px.
+>
+> `.prices` capped at 1040px rather than full bleed — at 1320px the Starter card’s
+> short feature list left an obvious hole above its button.
 
 `reel-kit.css:316` sets `.sec h2 mark{display:block}`, so every `h2` is forced to
 exactly two lines with the orange half on line two, under a centred eyebrow, above a
@@ -293,7 +320,12 @@ This is a judgement call, not a defect. Do it last in this phase.
 
 ---
 
-### Step 8. Fix the card semantics
+### Step 8. Fix the card semantics — ✅ DONE
+
+> Shipped: `aria-label` removed from all 18 skill cards, so the accessible name is
+> now built from the heading, description and “Best for” text. The bezel and the
+> `/command` pill are `aria-hidden` so they do not pad the name. Card headings
+> demoted `h3` → `h4`; both `.card h3` rules in the CSS renamed to match.
 
 `app/reel-kit/skill-groups.tsx:24`:
 
