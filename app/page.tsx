@@ -2,9 +2,29 @@ import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTri
 import { pad, segSvg } from "./reel-kit/art";
 import { FAQ, FEATURES, ICONS } from "./reel-kit/content";
 import { LivePreview } from "./reel-kit/live-preview";
+import { Reel } from "./reel-kit/reel";
 import { Reveal } from "./reel-kit/reveal";
 import { SkillDialogProvider, SkillLink } from "./reel-kit/skill-dialog";
 import { SkillGroups } from "./reel-kit/skill-groups";
+import { byId } from "./reel-kit/skills";
+
+const HERO_REELS = ["stickmanskill", "hooded-cat-reel", "faceless-shorts"];
+
+// TODO(jatin): replace both with the real checkout links before sharing this page.
+// Any absolute http(s) URL here opens in a new tab automatically.
+const STARTER_URL = "https://REPLACE-ME.gumroad.com/l/reel-kit-free";
+const FULL_KIT_URL = "https://REPLACE-ME.gumroad.com/l/reel-kit";
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+function Buy({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  const ext = isExternal(href);
+  return (
+    <a className={className} href={href} {...(ext && { target: "_blank", rel: "noopener noreferrer" })}>
+      {children}
+    </a>
+  );
+}
 
 const STEPS = [
   { title: "Add the skills", body: <>Add the Reel Kit skills to Claude once. They show up as slash commands.</> },
@@ -90,6 +110,18 @@ export default function Page() {
               <li>Hindi + English</li>
               <li>Pay once, keep it</li>
             </ul>
+            <div className="herotrio rise">
+              {HERO_REELS.map((id) => {
+                const { s, i } = byId[id];
+                return (
+                  <div className="bezel screen" key={id}>
+                    <span className="print">Reel {pad(i)}</span>
+                    <span className="print r">● Loop</span>
+                    <Reel skill={s} artKey={`h${i}`} />
+                  </div>
+                );
+              })}
+            </div>
           </section>
 
           <section className="sec" id="skills">
@@ -189,7 +221,7 @@ export default function Page() {
                   <li>Hindi or English captions</li>
                   <li>Setup guide</li>
                 </ul>
-                <a className="btn big" href="#faq">Start free</a>
+                <Buy className="btn big" href={STARTER_URL}>Start free</Buy>
               </article>
               <article className="price" data-pop="">
                 <span className="flag">Most popular</span>
@@ -207,10 +239,9 @@ export default function Page() {
                   <li>New styles as they ship</li>
                   <li>Help on WhatsApp or email</li>
                 </ul>
-                <a className="btn hot big" href="#faq">Get the kit</a>
+                <Buy className="btn hot big" href={FULL_KIT_URL}>Get the kit</Buy>
               </article>
             </div>
-            <p className="sample">Sample tiers and prices. Change them to your own before sharing.</p>
           </section>
 
           <section className="sec" id="faq">

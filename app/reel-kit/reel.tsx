@@ -33,7 +33,7 @@ export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, 
     }
     const io = new IntersectionObserver(
       ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
-      { threshold: 0.35 },
+      { threshold: 0.25 },
     );
     io.observe(box.current!);
     return () => io.disconnect();
@@ -54,7 +54,7 @@ export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, 
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           src={`/reels/${skill.id}.mp4`}
           aria-hidden={labelled ? undefined : true}
           aria-label={labelled ? `${skill.name} sample reel` : undefined}
