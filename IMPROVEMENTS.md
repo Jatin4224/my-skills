@@ -354,7 +354,10 @@ in DevTools over one card.
 Apply the table below. These are small, independent edits to `reel-kit.css` unless
 noted.
 
-### Step 9. Gate smooth scroll behind reduced motion
+### Step 9. Gate smooth scroll behind reduced motion — ✅ DONE
+
+> Shipped as written. `scroll-padding-top` 84px → 68px (the announce bar scrolls
+> away; only the nav stays pinned).
 
 `reel-kit.css:112` — `html{scroll-behavior:smooth;scroll-padding-top:84px}`
 
@@ -367,7 +370,24 @@ Two fixes in one: motion-sensitive users get instant jumps, and `84px` becomes
 `68px` because the announce bar scrolls away — only the 68px nav stays pinned, so 84
 left a gap under every anchor landing.
 
-### Step 10. Make button hover actually transition
+### Step 10. Make button hover actually transition — ✅ DONE
+
+> Shipped, but **not** with the `::before` overlay the plan suggested.
+>
+> **Caught in verification:** the first pass only fixed the base `.btn`.
+> `.btn.hot` and `.btn.ghost` each had their own `background:` shorthand at higher
+> specificity, so the orange CTA — the most important button on the page — still
+> hard-cut on hover. All four shorthands are now removed and every button runs on
+> `background-color` alone. A negative
+> z-index pseudo paints *behind* the parent background, so it would have been
+> invisible; a positive one paints *above* the button text. Either way the inset
+> bevel shadows would have been covered.
+>
+> Instead the bevel is now a static `background-image` overlay
+> (`#ffffff1a → transparent → #0000001a`) over a solid `background-color`, and only
+> the colour moves. Colours interpolate, so the hover actually transitions.
+> Hover is also gated behind `@media(hover:hover) and (pointer:fine)` now, which
+> it was not before.
 
 `.btn:hover` (line 99), `.btn.hot:hover` (127) and `.btn.ghost:hover` (305) all swap
 `background`, which sets `background-image`. Gradients do not interpolate, and the
@@ -385,7 +405,21 @@ hard-cuts while the transform animates.
 
 Then delete the three `:hover{background:…}` rules.
 
-### Step 11. Fix the accordion icon
+### Step 11. Fix the accordion icon — ✅ DONE
+
+> Shipped, with a change: the box already uses `background` for its plate
+> gradient, so the bars could not be a separate `background-image`. They are
+> layered instead — three images in one list (horizontal bar, vertical bar, plate),
+> with the vertical bar `background-size` going `2px 13px` → `2px 0` on open. It
+> collapses to a real minus rather than rotating into an ×.
+>
+> **Took two attempts.** The first version re-declared `background-image` in the
+> open state. Computed style reported the orange plate correctly, but it rendered
+> as an empty dark box with orange edges — the `background:` shorthand on the
+> original `[data-open]` rule was resetting the image list. The fix was to stop
+> changing `background-image` at all: one constant three-layer list, bars drawn in
+> `currentColor`, and only `background-size` and `background-color` move. Both now
+> transition, which the first version would not have.
 
 Line 230 sets `content:"–"` on open; line 278 overrides it with
 `content:"+"!important` and line 279 rotates it 45°. A rotated `+` glyph reads as
@@ -408,7 +442,10 @@ centre rather than its optical centre, so it wobbles. Replace the glyph with bar
 Delete `content:"–"` from line 230 (keep its colour rules) and the
 `transform:rotate(45deg)` on line 279.
 
-### Step 12. Animate accordion panel height
+### Step 12. Animate accordion panel height — ✅ DONE
+
+> Shipped using ui-sdk’s own `--accordion-panel-height`, not the `grid-template-rows`
+> fallback — the docs confirm the panel measures itself and exposes it.
 
 Line 280 transitions `opacity` and `translateY(-4px)` only, so the height snaps and
 the page below jumps a full paragraph before the fade finishes.
@@ -425,7 +462,13 @@ If ui-sdk exposes a panel-height custom property, prefer transitioning `height`
 against it — check `node_modules/@ui-sdk/react/docs/` for the accordion's exposed
 vars before writing the grid version.
 
-### Step 13. Tabs indicator — stop animating width
+### Step 13. Tabs indicator — stop animating width — ✅ DONE
+
+> Shipped, but simpler than planned. The tab list is an equal-column grid at every
+> breakpoint, so `--active-tab-width` never changes — the `width` half of that
+> transition had nothing to animate and only cost a layout pass per frame. Dropped
+> it and kept `transform` on `cubic-bezier(.4,0,.2,1)` at 200ms. No `scaleX` trick
+> needed.
 
 `reel-kit.css:334-336` animates `width`, which triggers layout every frame, and
 never animates `height` even though tab heights differ at `≤640` where labels wrap.
@@ -442,7 +485,9 @@ Also swap `--ease-in-out` (`cubic-bezier(.77,0,.175,1)`) for `cubic-bezier(.4,0,
 The former is near-flat for its first 20%, which on a control people click
 repeatedly reads as input lag before a snap.
 
-### Step 14. Crossfade the reel poster
+### Step 14. Crossfade the reel poster — ✅ DONE
+
+> Shipped as written.
 
 `reel-kit.css:46` and `:48`:
 
@@ -462,7 +507,9 @@ video fades in over 300ms — 300ms of near-black hole.
 .reel[data-live] svg,.reel[data-live] .cap,.reel[data-live] .badge{opacity:0;pointer-events:none}
 ```
 
-### Step 15. Give the terminal bullets a transition
+### Step 15. Give the terminal bullets a transition — ✅ DONE
+
+> Shipped as written.
 
 `reel-kit.css:192` swaps `content:"○"` → `"●"` instantly. This is the one place you
 demonstrate the product working.
@@ -473,7 +520,9 @@ demonstrate the product working.
 .term li[data-done]::before{opacity:1;transform:scale(1)}
 ```
 
-### Step 16. Add press feedback to the remaining pressables
+### Step 16. Add press feedback to the remaining pressables — ✅ DONE
+
+> Shipped for the accordion trigger and tabs tabs.
 
 `.feat`, `.price`, `[data-slot="tabs-tab"]` and `[data-slot="accordion-trigger"]`
 have none — and the accordion trigger is a 64px-tall button sitting next to buttons
@@ -521,7 +570,20 @@ If you keep the JS version instead, two must-fixes:
 Either way, unify the duration: the hero's `.rise` is 600ms and the reveal is 500ms.
 Pick one — 400ms — for both.
 
-### Step 18. Respect reduced motion properly
+### Step 18. Respect reduced motion properly — ✅ DONE
+
+> Shipped. `*{animation:none}` scoped to `.rise, .reveal, [class^="a-"]`.
+>
+> **Narrower than planned on video:** reduced motion now suppresses *autoplay* in
+> the hero and the grid, but the dialog still plays. Opening a card is an explicit
+> request to watch a reel — gating that too would have left those users with a
+> static frame and a “sound turns on once this reel is added” message.
+>
+> **Also caught in verification:** the new tabs-indicator rule (Step 13) sits later
+> in the file than the existing reduced-motion override, so it was re-enabling the
+> slide. A reduced-motion block now closes the file. Measured with
+> `Emulation.setEmulatedMedia`: `tabsIndicator: none`, `playing: 0`,
+> `scrollBehavior: auto`.
 
 Two problems in `reel-kit.css:287`:
 
@@ -537,7 +599,11 @@ Two problems in `reel-kit.css:287`:
 
   The poster from Step 3 then stands in.
 
-### Step 19. Stop the off-screen paint loop
+### Step 19. Stop the off-screen paint loop — ✅ DONE
+
+> Shipped as written — `data-off` toggled from the existing IntersectionObserver.
+>
+> Verified: 19 of 22 reels carry `data-off` on load; only the 3 hero reels play.
 
 `reel-kit.css:105` — `.a-draw{stroke-dasharray:600;animation:draw 4s ease-in-out infinite}`.
 `stroke-dashoffset` is not composite-only; it repaints every frame, forever, on every

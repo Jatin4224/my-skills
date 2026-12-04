@@ -45,7 +45,7 @@ body{margin:0;color:var(--ink);font:13.5px/1.75 var(--font-text),system-ui,sans-
 .reel svg,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .reel video{opacity:0;transition:opacity .3s}
 .reel .cap{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:400 10.5px/1.3 var(--font-michroma),sans-serif;color:#ffe14d;text-shadow:0 2px 0 #000,0 0 6px #000;padding:0 10px;pointer-events:none}
-.reel[data-live] video{opacity:1}.reel[data-live] svg,.reel[data-live] .cap,.reel[data-live] .badge{display:none}
+.reel[data-live] video{opacity:1}.reel[data-live] svg,.reel[data-live] .cap,.reel[data-live] .badge{opacity:0;pointer-events:none}
 .reel .badge{position:absolute;left:8px;top:8px;background:var(--glass);color:var(--seg);font-size:8px;letter-spacing:.16em;text-transform:uppercase;padding:2px 7px;border-radius:2px}
 .body{display:flex;flex-direction:column;gap:8px;flex:1;padding:16px 8px 8px}
 .pill{align-self:flex-start;font-size:10px;line-height:1.5;background:var(--ink);color:var(--face);padding:4px 9px;border-radius:4px;overflow-wrap:anywhere}
@@ -94,9 +94,7 @@ body{margin:0;color:var(--ink);font:13.5px/1.75 var(--font-text),system-ui,sans-
 .note{margin:6px 0 0;font-size:9px;letter-spacing:.1em;opacity:.7}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;padding:0 18px;border:0;border-radius:6px;color:var(--print);font:400 10px/1 var(--font-michroma),sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
-  background:linear-gradient(180deg,#424346 0%,#2e2f31 55%,#222325 100%);
   box-shadow:inset 0 1.5px 0 #6a6b6f,inset 0 -2px 0 #131314,inset 1px 0 0 #4c4d50,inset -1px 0 0 #1b1b1c,0 6px 7px -3px #000000b0,var(--rim);transition:translate 90ms var(--ease)}
-.btn:hover{background:linear-gradient(180deg,#4b4c4f 0%,#353638 55%,#28292b 100%)}
 .btn:active{translate:0 2px}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px 0 32px;border-top:1.5px solid var(--ink);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
@@ -109,7 +107,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
 @media(max-width:640px){.dlg{grid-template-columns:minmax(0,1fr)}.dlg .screen{max-width:300px}.counter{width:100%}}
 
 
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-padding-top:68px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 a.btn{text-decoration:none}
 a{color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--ink);color:var(--face);padding:8px 12px}
@@ -123,8 +122,7 @@ a{color:inherit}
 .links{display:flex;gap:24px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 .links a{text-decoration:none;opacity:.72;padding:12px 0}.links a:hover{opacity:1}
 @media(max-width:940px){.links{display:none}}
-.btn.hot{background:linear-gradient(180deg,#ff6a3a 0%,#ff4b12 55%,#e23d08 100%);color:#17150f;box-shadow:inset 0 1.5px 0 #ff9c78,inset 0 -2px 0 #a92c06,0 6px 10px -4px #ff4b1266,var(--rim)}
-.btn.hot:hover{background:linear-gradient(180deg,#ff7a4e 0%,#ff5a24 55%,#ec4612 100%)}
+.btn.hot{color:#17150f;box-shadow:inset 0 1.5px 0 #ff9c78,inset 0 -2px 0 #a92c06,0 6px 10px -4px #ff4b1266,var(--rim)}
 .btn.big{min-height:52px;padding:0 24px;font-size:11px}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding:64px 0 72px}
@@ -189,7 +187,9 @@ a{color:inherit}
 .term ol{list-style:none;margin:0 0 16px;padding:0}
 .term li{display:flex;gap:10px;opacity:.18;transition:opacity .3s}
 .term li[data-done]{opacity:1}
-.term li::before{content:"○";flex:none}.term li[data-done]::before{content:"●"}
+.term li::before{content:"●";flex:none;opacity:.3;transform:scale(.72);transform-origin:center;
+  transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out)}
+.term li[data-done]::before{opacity:1;transform:scale(1)}
 .term .out{border-top:1px dashed #1b201655;padding-top:12px;opacity:0;transition:opacity .4s}.term .out[data-done]{opacity:1}
 .liverow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
 .liverow small{font-size:9.5px;letter-spacing:.12em;opacity:.6}
@@ -227,7 +227,7 @@ a{color:inherit}
 [data-slot="accordion-header"]{margin:0}
 [data-slot="accordion-trigger"]{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:16px 0;border:0;background:none;color:var(--ink);font:400 12.5px/1.6 var(--font-michroma),sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:pointer}
 [data-slot="accordion-trigger"]::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:linear-gradient(180deg,#424346 0%,#2e2f31 55%,#222325 100%);box-shadow:inset 0 1.5px 0 #6a6b6f,inset 0 -2px 0 #131314,0 4px 6px -2px #000;font-size:16px;color:var(--print)}
-[data-slot="accordion-trigger"][data-open]::after{content:"–";background:var(--signal);color:#17150f;box-shadow:inset 0 1.5px 0 #ff9c78,inset 0 -2px 0 #a92c06}
+[data-slot="accordion-trigger"][data-open]::after{background-color:var(--signal);color:#17150f;box-shadow:inset 0 1.5px 0 #ff9c78,inset 0 -2px 0 #a92c06}
 [data-slot="accordion-trigger"]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [data-slot="accordion-panel"]{display:block}
 [data-slot="accordion-panel"] p{margin:0 0 20px;max-width:66ch;font-size:12px;line-height:1.9;opacity:.82}
@@ -250,7 +250,7 @@ a{color:inherit}
 .hero h1 mark{display:inline-block;padding:2px 14px 0;border-radius:6px}
 .hero .sub{margin:30px auto 0;max-width:52ch;font-size:14.5px;line-height:1.9}
 .hero .device{margin-top:56px;text-align:left}
-.rise{animation:rise-in 600ms var(--ease-out) both}
+.rise{animation:rise-in 400ms var(--ease-out) both}
 .hero .sub.rise{animation-delay:80ms}.hero .device.rise{animation-delay:170ms}
 @keyframes rise-in{from{opacity:0;transform:translateY(10px)}}
 #hScreen{transition:opacity 220ms var(--ease-out),filter 220ms var(--ease-out)}
@@ -263,7 +263,7 @@ a{color:inherit}
 .prices{margin-inline:auto}
 [data-slot="accordion"]{margin-inline:auto}
 [data-slot="tabs"]{text-align:center}.live{text-align:left}
-.reveal.reveal{opacity:0;transform:translateY(14px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.reveal.reveal{opacity:0;transform:translateY(14px);transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out)}
 .reveal.reveal[data-in]{opacity:1;transform:none}
 .btn{transition:transform 160ms var(--ease-out),background-color 150ms ease}
 .btn:active{translate:none;transform:scale(.97)}
@@ -275,8 +275,8 @@ a{color:inherit}
 [data-slot="dialog-content"]{transition:opacity 220ms var(--ease-out),scale 220ms var(--ease-out)}
 [data-slot="dialog-content"][data-ending-style],[data-slot="dialog-backdrop"][data-ending-style]{transition-duration:160ms}
 [data-slot="dialog-content"][data-starting-style],[data-slot="dialog-content"][data-ending-style]{scale:.96}
-[data-slot="accordion-trigger"]::after{content:"+"!important;transition:transform 200ms var(--ease-out),background-color 150ms ease}
-[data-slot="accordion-trigger"][data-open]::after{transform:rotate(45deg)}
+[data-slot="accordion-trigger"]::after{content:""!important}
+
 [data-slot="accordion-panel"]{transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
 [data-slot="accordion-panel"][data-starting-style],[data-slot="accordion-panel"][data-ending-style]{opacity:0;transform:translateY(-4px)}
 [data-slot="tabs-panel"]{transition:opacity 180ms var(--ease-out)}
@@ -284,7 +284,7 @@ a{color:inherit}
 [data-slot="tabs-tab"]{transition:background-color 150ms ease}
 .term li{transition:opacity 240ms var(--ease-out)}
 .term .out{transition:opacity 300ms var(--ease-out)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.rise,.reveal{opacity:1;transform:none}.card,.btn,.fr-thumb,[data-slot="accordion-trigger"]::after{transition-property:opacity,background-color!important}#hScreen[data-swap]{filter:none}.card:hover,.card:active,.btn:active{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.rise,.reveal,[class^="a-"],[class*=" a-"]{animation:none!important}.rise,.reveal{opacity:1;transform:none}.card,.btn,.fr-thumb,[data-slot="accordion-trigger"]::after{transition-property:opacity,background-color!important}#hScreen[data-swap]{filter:none}.card:hover,.card:active,.btn:active{transform:none!important}}
 .group>h3{justify-content:center}
 .group .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
 .group .card{flex:0 0 calc((100% - 66px)/4)}
@@ -301,8 +301,7 @@ a{color:inherit}
 .hero h1 em{font-style:normal;padding-bottom:.1em;background:linear-gradient(180deg,#ff8a5c 0%,#ff4b12 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{margin:30px auto 0;max-width:58ch;font-size:clamp(13px,1.3vw,15.5px);line-height:1.95;opacity:.72}
 .hero .ctas{justify-content:center;margin-top:38px}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #3a3a3e}
-.btn.ghost:hover{background:#ffffff0d}
+.btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px #3a3a3e}
 .hero .trust{justify-content:center;margin-top:30px;gap:10px 28px;font-size:10px;letter-spacing:.1em;text-transform:none;opacity:.85}
 .hero .trust li{display:flex;align-items:center;gap:9px}
 .hero .trust li::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;margin:0;border-radius:50%;background:#ff4b1222;color:#ff8a5c;font-size:10px}
@@ -429,4 +428,68 @@ footer{border-top:0;padding:0}
   .sec[data-split]{display:block}
   .sec[data-split]>.eyebrow,.sec[data-split]>h2,.sec[data-split]>.lead{text-align:left}
   .sec[data-split]>.lead{margin-top:18px;padding-bottom:0;max-width:56ch}
+}
+
+/* ---- Phase 3: motion and craft ---------------------------------------- */
+
+/* 10. Hover was swapping background-image, which cannot interpolate — the colour
+   hard-cut while the transform animated. The bevel is now a static overlay and
+   only background-color moves. */
+.btn{background-color:#2e2f31;
+  background-image:linear-gradient(180deg,#ffffff1a 0%,#ffffff00 55%,#0000001a 100%);
+  transition:transform 160ms var(--ease-out),background-color 150ms ease}
+.btn.hot{background-color:#ff4b12}
+.btn.ghost{background-color:transparent;background-image:none}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{background-color:#353638}
+  .btn.hot:hover{background-color:#ff5a24}
+  .btn.ghost:hover{background-color:#ffffff0d}
+}
+
+/* 11. A rotated "+" glyph reads as "x" (dismiss). Two bars, and the vertical one
+   collapses to nothing, so it genuinely becomes a minus. */
+[data-slot="accordion-trigger"]::after{
+  background-color:#2e2f31;
+  background-image:
+    linear-gradient(currentColor,currentColor),
+    linear-gradient(currentColor,currentColor),
+    linear-gradient(180deg,#ffffff24 0%,#ffffff00 55%,#00000030 100%);
+  background-size:13px 2px, 2px 13px, 100% 100%;
+  background-position:center, center, center;
+  background-repeat:no-repeat;
+  transition:background-size 220ms var(--ease-out),background-color 180ms ease,color 180ms ease}
+[data-slot="accordion-trigger"][data-open]::after{background-size:13px 2px, 2px 0, 100% 100%}
+
+/* 12. Height was snapping while the content faded, so the page below jumped a
+   paragraph before the fade finished. ui-sdk measures the panel for us. */
+[data-slot="accordion-panel"]{height:var(--accordion-panel-height);overflow:hidden;
+  transition:height 250ms var(--ease-out),opacity 180ms var(--ease-out)}
+[data-slot="accordion-panel"][data-starting-style],
+[data-slot="accordion-panel"][data-ending-style]{height:0;opacity:0;transform:none}
+
+/* 13. Every tab is the same size (the list is an equal-column grid), so the
+   width half of this transition never had anything to animate — it only cost a
+   layout pass per frame. Transform alone, on a curve that moves immediately. */
+[data-slot="tabs-indicator"]{transition:transform 200ms cubic-bezier(.4,0,.2,1)}
+
+/* 14. display:none is not transitionable: the art vanished on frame one and left
+   a hole while the video faded up. */
+.reel video{transition:opacity 300ms var(--ease-out)}
+.reel svg,.reel .cap,.reel .badge{transition:opacity 300ms var(--ease-out)}
+
+/* 16. The accordion trigger is a 64px button with no press feedback, sitting
+   beside buttons that have it. */
+[data-slot="accordion-trigger"],[data-slot="tabs-tab"],.price{
+  transition:transform 160ms var(--ease-out),background-color 150ms ease}
+[data-slot="accordion-trigger"]:active,[data-slot="tabs-tab"]:active{transform:scale(.985)}
+
+/* 19. Reels that are not on screen stop painting. */
+.reel[data-off] *{animation-play-state:paused!important}
+
+/* Must come last: the Phase 3 indicator rule above would otherwise re-enable the
+   slide for people who asked for less motion. */
+@media(prefers-reduced-motion:reduce){
+  [data-slot="tabs-indicator"]{transition:none}
+  [data-slot="accordion-panel"]{transition:opacity 150ms ease}
+  .reel video,.reel svg,.reel .cap,.reel .badge{transition:opacity 150ms ease}
 }

@@ -19,23 +19,34 @@ export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, 
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
-    const v = box.current?.querySelector("video");
-    if (!v) return;
+    const el = box.current;
+    const v = el?.querySelector("video");
+    if (!el || !v) return;
     // A 404 can fire "error" before hydration attaches onError.
     if (v.error) {
       setMissing(true);
       return;
     }
     if (v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) setLive(true);
+    // Opening the dialog is an explicit request to watch, so it plays even under
+    // reduced motion. Autoplaying in the grid is not, so that one is gated.
     if (!playWhenVisible) {
       v.play().catch(() => {});
       return;
     }
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
-      ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
+      ([e]) => {
+        // Pauses the looping SVG art too. `stroke-dashoffset` in the `sketch`,
+        // `curve` and `body` art repaints every frame and is not composited, so
+        // off-screen cards were burning paint forever.
+        el.toggleAttribute("data-off", !e.isIntersecting);
+        if (e.isIntersecting && !reduced) v.play().catch(() => {});
+        else v.pause();
+      },
       { threshold: 0.25 },
     );
-    io.observe(box.current!);
+    io.observe(el);
     return () => io.disconnect();
   }, [playWhenVisible]);
 
