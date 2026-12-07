@@ -57,7 +57,7 @@ export function Reel({ skill, artKey, playWhenVisible = true, labelled = false, 
   }, [live, onLive]);
 
   return (
-    <div className="reel" ref={box} data-live={live ? "" : undefined}>
+    <div className="reel" ref={box} data-live={live ? "" : undefined} data-wide={skill.wide ? "" : undefined}>
       <span dangerouslySetInnerHTML={{ __html: art(skill, artKey) }} />
       <div className="cap" lang={skill.capLang}>{skill.cap}</div>
       <span className="badge">Style preview</span>

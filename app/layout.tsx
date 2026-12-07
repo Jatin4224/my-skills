@@ -21,7 +21,7 @@ const inter = Inter({
 const SITE_URL = "https://REPLACE-ME.com";
 
 const DESCRIPTION =
-  "18 Claude skills that turn a topic, a script or a voiceover into a finished 9:16 reel with voice, captions and music.";
+  "20 Claude skills that turn a topic, a script or a voiceover into a finished 9:16 reel with voice, captions and music.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,13 +32,13 @@ export const metadata: Metadata = {
     siteName: "Reel Kit",
     url: "/",
     title: "Type a topic. Get a finished video reel.",
-    description: "18 Claude skills. One slash command each. Hindi and English.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Reel Kit — 18 Claude skills for 9:16 video" }],
+    description: "20 Claude skills. One slash command each. Hindi and English.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Reel Kit — 20 Claude skills for 9:16 video" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Type a topic. Get a finished video reel.",
-    description: "18 Claude skills. One slash command each. Hindi and English.",
+    description: "20 Claude skills. One slash command each. Hindi and English.",
     images: ["/og.png"],
   },
 };

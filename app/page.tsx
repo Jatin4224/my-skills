@@ -54,7 +54,7 @@ export default function Page() {
     <SkillDialogProvider>
       <a className="skip" href="#main">Skip to content</a>
       <div className="announce">
-        <b>New</b> · 18 video skills with Hindi and English voiceovers <a href="#skills">See the skills →</a>
+        <b>New</b> · 20 video skills with Hindi and English voiceovers <a href="#skills">See the skills →</a>
       </div>
       <header className="nav">
         <div className="wrap">
@@ -95,7 +95,7 @@ export default function Page() {
               Type a topic. Get a finished <em>video reel.</em>
             </h1>
             <p className="sub rise">
-              A kit of 18 Claude skills. Claude writes the script, you approve it, and the skill renders the reel with
+              A kit of 20 Claude skills. Claude writes the script, you approve it, and the skill renders the reel with
               voice, captions and music. Stickman and Roblox stories, podcast and stream clips, talking cartoons, launch
               videos and Hindi voiceovers.
             </p>
@@ -103,7 +103,7 @@ export default function Page() {
               <a className="btn hot big" href="#pricing">
                 Get the kit <span aria-hidden="true">→</span>
               </a>
-              <a className="btn ghost big" href="#skills">See all 18 skills</a>
+              <a className="btn ghost big" href="#skills">See all 20 skills</a>
             </div>
             <ul className="trust rise">
               <li>9:16, ready to post</li>
@@ -207,7 +207,7 @@ export default function Page() {
             <h2>
               Pay once. <mark>Keep making reels.</mark>
             </h2>
-            <p className="lead">Start with two free skills, or get all eighteen.</p>
+            <p className="lead">Start with two free skills, or get all twenty.</p>
             <div className="prices" style={{ marginTop: 40 }}>
               <article className="price">
                 <h3>Starter</h3>
@@ -231,7 +231,7 @@ export default function Page() {
                   <div className="lcd"><b>₹1,499</b><small>one time</small></div>
                 </div>
                 <ul>
-                  <li>All 18 video skills</li>
+                  <li>All 20 video skills</li>
                   <li>Faceless Shorts in five styles</li>
                   <li>Podcast and stream clippers</li>
                   <li>Launch, pitch and news videos</li>

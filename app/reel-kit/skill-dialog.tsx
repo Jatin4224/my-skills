@@ -113,6 +113,11 @@ function SkillDetail({ id }: { id: string }) {
             <button className="btn" type="button" onClick={copy}>
               {copied === "done" ? "Copied" : copied === "failed" ? "Select and copy" : "Copy command"}
             </button>
+            {s.guide && (
+              <a className="btn" href={s.guide} target="_blank" rel="noopener">
+                Read the guide (PDF)
+              </a>
+            )}
           </p>
         </div>
       </div>
