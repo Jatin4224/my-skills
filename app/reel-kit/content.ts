@@ -2,7 +2,7 @@ export const GROUPS: [title: string, ids: string[]][] = [
   ["Story and character", ["stickmanskill", "faceless-shorts", "roblox-story-shorts", "scale-shorts", "hooded-cat-reel", "hooded-cat-hindi-reel"]],
   ["Talking reels", ["split-panel-talking-reel", "night-court-talking-reel", "styled-split-reel"]],
   ["Clipping and editing", ["podcast-clipper", "stream-clips", "trial-reel-video-editor", "famous-repurpose-ig"]],
-  ["Motion, promo and news", ["brand-motion-reel", "excalidraw-explainer-video", "launch-video", "site-pitch-video", "daily-news-reel"]],
+  ["Motion, promo and news", ["brand-motion-reel", "excalidraw-explainer-video", "visual-explainer-reel", "launch-video", "site-pitch-video", "daily-news-reel"]],
   ["Long-form YouTube", ["long-form-faceful-orange-paper-edit", "long-form-faceless-orange-paper-edit"]],
 ];
 
@@ -33,12 +33,12 @@ export const PREVIEWS: Preview[] = [
 ];
 
 export const FAQ: [question: string, answer: string][] = [
-  ["What is the Reel Kit?", "A set of twenty Claude skills. Each one is a full workflow that turns a topic, a script, a voiceover or your camera footage into a finished video with voice, captions and music."],
+  ["What is the Reel Kit?", "A set of twenty-one Claude skills. Each one is a full workflow that turns a topic, a script, a voiceover or your camera footage into a finished video with voice, captions and music."],
   ["What do I need to run it?", "Claude with the skills added. Some skills render on your own computer: the stickman skill uses Blender and Faceless Shorts renders locally with a free voice."],
   ["Does it work in Hindi?", "Yes. Most skills take Hindi or English, and the hooded-cat skill has a Hindi version built around the ElevenLabs “Harsh – Deep Whisper” voice."],
   ["Do I need paid voice tools?", "Not for most skills. Faceless Shorts and the stickman skill use free voices, and several skills use your own voiceover. The Hindi hooded-cat reel uses an MP3 you make in ElevenLabs."],
   ["Can it clip my long videos?", "Yes. The podcast clipper turns a podcast, interview or talk into 20 to 60 second vertical clips, and stream clips does the same for livestreams, with facecam on top and gameplay below."],
   ["Can I use my own voice?", "Yes. The split reel, split-panel, night court and Excalidraw skills are built around your own voiceover or talking-head video."],
-  ["Which formats do I get?", "9:16 for Shorts, Reels and TikTok. The Excalidraw explainer and both orange paper edits also render 16:9 for long-form YouTube."],
+  ["Which formats do I get?", "9:16 for Shorts, Reels and TikTok. The Excalidraw explainer, the visual explainer and both orange paper edits also render 16:9 for long-form YouTube."],
   ["Can I post the videos anywhere?", "You render the files yourself, so you can post them to any platform you like."],
 ];
