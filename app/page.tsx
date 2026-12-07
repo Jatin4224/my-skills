@@ -2,9 +2,29 @@ import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTri
 import { pad, segSvg } from "./reel-kit/art";
 import { FAQ, FEATURES, ICONS } from "./reel-kit/content";
 import { LivePreview } from "./reel-kit/live-preview";
+import { Reel } from "./reel-kit/reel";
 import { Reveal } from "./reel-kit/reveal";
 import { SkillDialogProvider, SkillLink } from "./reel-kit/skill-dialog";
 import { SkillGroups } from "./reel-kit/skill-groups";
+import { byId } from "./reel-kit/skills";
+
+const HERO_REELS = ["stickmanskill", "hooded-cat-reel", "faceless-shorts"];
+
+// TODO(jatin): replace both with the real checkout links before sharing this page.
+// Any absolute http(s) URL here opens in a new tab automatically.
+const STARTER_URL = "https://REPLACE-ME.gumroad.com/l/reel-kit-free";
+const FULL_KIT_URL = "https://REPLACE-ME.gumroad.com/l/reel-kit";
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+function Buy({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  const ext = isExternal(href);
+  return (
+    <a className={className} href={href} {...(ext && { target: "_blank", rel: "noopener noreferrer" })}>
+      {children}
+    </a>
+  );
+}
 
 const STEPS = [
   { title: "Add the skills", body: <>Add the Reel Kit skills to Claude once. They show up as slash commands.</> },
@@ -34,7 +54,7 @@ export default function Page() {
     <SkillDialogProvider>
       <a className="skip" href="#main">Skip to content</a>
       <div className="announce">
-        <b>New</b> · 18 video skills with Hindi and English voiceovers <a href="#skills">See the skills →</a>
+        <b>New</b> · 21 video skills with Hindi and English voiceovers <a href="#skills">See the skills →</a>
       </div>
       <header className="nav">
         <div className="wrap">
@@ -75,7 +95,7 @@ export default function Page() {
               Type a topic. Get a finished <em>video reel.</em>
             </h1>
             <p className="sub rise">
-              A kit of 18 Claude skills. Claude writes the script, you approve it, and the skill renders the reel with
+              A kit of 21 Claude skills. Claude writes the script, you approve it, and the skill renders the reel with
               voice, captions and music. Stickman and Roblox stories, podcast and stream clips, talking cartoons, launch
               videos and Hindi voiceovers.
             </p>
@@ -83,13 +103,25 @@ export default function Page() {
               <a className="btn hot big" href="#pricing">
                 Get the kit <span aria-hidden="true">→</span>
               </a>
-              <a className="btn ghost big" href="#skills">See all 18 skills</a>
+              <a className="btn ghost big" href="#skills">See all 21 skills</a>
             </div>
             <ul className="trust rise">
               <li>9:16, ready to post</li>
               <li>Hindi + English</li>
               <li>Pay once, keep it</li>
             </ul>
+            <div className="herotrio rise">
+              {HERO_REELS.map((id) => {
+                const { s, i } = byId[id];
+                return (
+                  <div className="bezel screen" key={id}>
+                    <span className="print">Reel {pad(i)}</span>
+                    <span className="print r">● Loop</span>
+                    <Reel skill={s} artKey={`h${i}`} src={`/reels/hero/${s.id}.mp4`} />
+                  </div>
+                );
+              })}
+            </div>
           </section>
 
           <section className="sec" id="skills">
@@ -113,11 +145,11 @@ export default function Page() {
             </div>
             <SkillGroups />
             <p className="footnote">
-              Cards show a style preview until each sample reel is added. Reels play muted; open one to turn the sound on.
+              Reels play muted. Open one to turn the sound on.
             </p>
           </section>
 
-          <section className="sec" id="features">
+          <section className="sec" id="features" data-split="">
             <p className="eyebrow">Features</p>
             <h2>
               Everything a reel needs. <mark>Nothing extra.</mark>
@@ -170,12 +202,12 @@ export default function Page() {
             </div>
           </section>
 
-          <section className="sec" id="pricing">
+          <section className="sec" id="pricing" data-split="">
             <p className="eyebrow">Pricing</p>
             <h2>
               Pay once. <mark>Keep making reels.</mark>
             </h2>
-            <p className="lead">Start with two free skills, or get all eighteen.</p>
+            <p className="lead">Start with two free skills, or get all twenty-one.</p>
             <div className="prices" style={{ marginTop: 40 }}>
               <article className="price">
                 <h3>Starter</h3>
@@ -189,7 +221,7 @@ export default function Page() {
                   <li>Hindi or English captions</li>
                   <li>Setup guide</li>
                 </ul>
-                <a className="btn big" href="#faq">Start free</a>
+                <Buy className="btn big" href={STARTER_URL}>Start free</Buy>
               </article>
               <article className="price" data-pop="">
                 <span className="flag">Most popular</span>
@@ -199,7 +231,7 @@ export default function Page() {
                   <div className="lcd"><b>₹1,499</b><small>one time</small></div>
                 </div>
                 <ul>
-                  <li>All 18 video skills</li>
+                  <li>All 21 video skills</li>
                   <li>Faceless Shorts in five styles</li>
                   <li>Podcast and stream clippers</li>
                   <li>Launch, pitch and news videos</li>
@@ -207,10 +239,9 @@ export default function Page() {
                   <li>New styles as they ship</li>
                   <li>Help on WhatsApp or email</li>
                 </ul>
-                <a className="btn hot big" href="#faq">Get the kit</a>
+                <Buy className="btn hot big" href={FULL_KIT_URL}>Get the kit</Buy>
               </article>
             </div>
-            <p className="sample">Sample tiers and prices. Change them to your own before sharing.</p>
           </section>
 
           <section className="sec" id="faq">
